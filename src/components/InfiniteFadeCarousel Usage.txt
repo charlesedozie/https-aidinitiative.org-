@@ -1,0 +1,64 @@
+import InfiniteFadeCarousel from "@/components/InfiniteFadeCarousel";
+
+import HeroOne from "@/components/HeroOne";
+import HeroTwo from "@/components/HeroTwo";
+import HeroThree from "@/components/HeroThree";
+
+export default function HomePage() {
+  return (
+    <main>
+      <InfiniteFadeCarousel
+        displayDuration={6000}
+        transitionDuration={1500}
+        autoPlay
+        pauseOnHover
+        showIndicators
+        showControls
+      >
+        <HeroOne />
+        <HeroTwo />
+        <HeroThree />
+      </InfiniteFadeCarousel>
+    </main>
+  );
+}
+
+
+
+
+4. Available configuration
+Property	Default	Description
+displayDuration	5000	Time between slides (ms)
+transitionDuration	1200	Fade duration (ms)
+initialDelay	0	Initial delay (ms)
+autoPlay	true	Automatic rotation
+pauseOnHover	false	Pause when hovered/focused
+fadeIn	true	Enable fade-in
+fadeOut	true	Enable fade-out
+easing	easeInOut	Animation easing
+initialOpacity	0	Starting opacity
+startIndex	0	Initial slide
+showControls	false	Navigation buttons
+showIndicators	false	Slide indicators
+height	Auto	Fixed container height
+minHeight	Auto	Minimum container height
+
+Important timing distinction: displayDuration is the minimum interval between transitions, not the duration of the fade itself. The component waits for the longer of the display and transition durations.
+
+One small implementation improvement: to make initialDelay apply only on the first cycle, import useRef from React and use a ref to track the first timer. The current sample's initial-delay condition can otherwise recur when the carousel returns to its starting slide.
+5. My recommended settings
+For a professional NGO or corporate website homepage, I would start with:
+
+<InfiniteFadeCarousel
+  displayDuration={6500}
+  transitionDuration={1800}
+  initialDelay={500}
+  autoPlay
+  pauseOnHover
+  showIndicators
+  minHeight="450px"
+>
+  <HeroOne />
+  <HeroTwo />
+  <HeroThree />
+</InfiniteFadeCarousel>

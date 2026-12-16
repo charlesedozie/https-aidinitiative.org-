@@ -1,0 +1,102 @@
+
+.partnerSection {
+  --partner-bg: #ffffff;
+  --partner-logo-opacity: 0.75;
+
+  width: 100%;
+  overflow: hidden;
+  padding: 35px 0;
+  background: var(--partner-bg);
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.marqueeViewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: partner-scroll var(--duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.partnerGroup {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-around;
+  gap: clamp(55px, 8vw, 110px);
+  padding-right: clamp(55px, 8vw, 110px);
+}
+
+.partnerItem {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: clamp(120px, 15vw, 190px);
+  height: 85px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.partnerLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: var(--partner-logo-opacity);
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.partnerItem:hover .partnerLogo,
+.partnerItem:focus-visible .partnerLogo {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.partnerItem:hover {
+  transform: scale(1.06);
+}
+
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+@keyframes partner-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .partnerSection {
+    padding: 25px 0;
+  }
+
+  .partnerItem {
+    width: 110px;
+    height: 65px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+    transform: none;
+  }
+
+  .marqueeViewport {
+    overflow-x: auto;
+  }
+}

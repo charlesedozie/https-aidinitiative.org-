@@ -1,0 +1,71 @@
+
+"use client";
+
+import { useState } from "react";
+import Modal from "@/components/ui/Modal";
+
+export default function Page() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <main className="p-10">
+      <button
+        onClick={() => setIsOpen(true)}
+        className="rounded-lg bg-green-700 px-5 py-3 text-white"
+      >
+        Open Modal
+      </button>
+
+      <Modal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="About Our Foundation"
+        width="max-w-3xl"
+      >
+        <div className="space-y-4">
+          <p className="text-gray-600 dark:text-gray-300">
+            Welcome to our foundation. We are committed to
+            improving lives through education, healthcare and
+            community development.
+          </p>
+
+          <button
+            onClick={() => setIsOpen(false)}
+            className="rounded-lg bg-green-700 px-4 py-2 text-white"
+          >
+            Continue
+          </button>
+        </div>
+      </Modal>
+    </main>
+  );
+}
+
+
+
+
+
+4. Available properties
+Property	Purpose
+isOpen	Controls modal visibility
+onClose	Callback when modal closes
+children	Any React content
+title	Optional modal heading
+width	Tailwind maximum width
+closeOnOutsideClick	Close when clicking overlay
+closeOnEscape	Close using Escape
+showCloseButton	Show or hide close icon
+className	Additional modal styling
+
+
+
+Behaviour
+- Smooth fade-in and fade-out.
+- Click outside to close.
+- Escape key to close.
+- Close button.
+- Locks background scrolling while open.
+- Dark-mode support.
+- Keyboard focus remains inside the modal while open.
+- Supports forms, images, videos, tables, and other components.
+Accessibility note: This provides basic focus trapping, but a production-grade accessible dialog should also restore focus to the element that opened it and handle all focusable-element edge cases. For a site targeting WCAG 2.2 AA, I would recommend using Radix UI Dialog or React Aria for that additional accessibility support.

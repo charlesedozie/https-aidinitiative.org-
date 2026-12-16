@@ -1,0 +1,12 @@
+import { PageContent } from "@/components/accessibility/page-content";
+
+export default function NewPage() {
+  return (
+    <PageContent pageTitle="New Page">
+      <section>
+        <h1>New Page</h1>
+        <p>Your page-specific content goes here.</p>
+      </section>
+    </PageContent>
+  );
+}

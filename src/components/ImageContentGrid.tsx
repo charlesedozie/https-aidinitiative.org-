@@ -71,28 +71,6 @@ const cards = [
 </a>
     `,
   },
-  {
-    image: "/images/img 1.png",
-    content: `
-      <span class="text-sm font-semibold uppercase tracking-wider text-amber-700">
-        Protection & Human Rights
-      </span>
-      <h2>Strengthening Community-Based Protection</h2>
-      <p class="mb-6">
-        AISVIP strengthened local protection systems in Borno and Yobe,
-        supporting safer communities through GBV and child protection
-        capacity building, disability inclusion and improved referral
-        mechanisms for vulnerable people.
-      </p>
-    <a
-  href="#"
-  rel="noopener noreferrer"
-  class="inline-block rounded-full border-2 border-green-900 bg-transparent px-6 py-2 text-green-900 no-underline transition-colors hover:bg-green-900 hover:text-white"
->
-  Read More
-</a>
-    `,
-  },
 ];
 
 
@@ -100,26 +78,29 @@ export default function ImageContentGrid({
   className = "",
 }: ImageContentGridProps) {
   return (
-    <section
-      className={`
-        grid grid-cols-1
-        sm:grid-cols-2
-        md:grid-cols-4
-        gap-8
-        items-stretch
-        w-full
-        ${className}
-      `}
+   <section
+  className={`
+    grid grid-cols-1
+    sm:grid-cols-2
+    lg:grid-cols-3
+    gap-8
+    items-stretch
+    w-full
+    ${className}
+  `}
+>
+  {cards.map((card, index) => (
+    <div
+      key={index}
+      className={`min-w-0 h-full ${index === 2 ? "hidden lg:block" : ""}`}
     >
-      {cards.map((card, index) => (
-        <div key={index} className="min-w-0 h-full">
-          <ImageContentCard
-            image={card.image}
-            content={card.content}
-            className="h-full"
-          />
-        </div>
-      ))}
-    </section>
+      <ImageContentCard
+        image={card.image}
+        content={card.content}
+        className="h-full"
+      />
+    </div>
+  ))}
+</section>
   );
 }

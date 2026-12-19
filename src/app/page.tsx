@@ -150,13 +150,6 @@ showControls
 
 
 </InfiniteFadeCarousel>
-
-
-
-
-
-
-
 <CoreMessage />
 <section className="mx-auto max-w-7xl px-4 mb-18">
 <ImageContentGrid  />

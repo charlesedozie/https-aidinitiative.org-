@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteSettings } from "@/data/site";
 import { Container } from "@/components/layout/container";
+import AccessibilityWidget1 from "@/components/AccessibilityWidget1";
 
 
 import Image from "next/image";
@@ -279,6 +280,7 @@ export function Footer() {
       </div>
 
     </footer>
+    <AccessibilityWidget1 />
     </>
   );
 }

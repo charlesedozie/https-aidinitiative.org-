@@ -8,6 +8,7 @@ import { navigationItems } from "@/components/navigation";
 import MegaMenu from "@/components/MegaMenu";
 import Image from "next/image";
 import Marquee from "@/components/marquee/PartnerMarquee";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 const dmSans = DM_Sans({
 subsets: ["latin"],
@@ -80,6 +81,7 @@ Partners
 </div>
 </section>
 <Marquee />
+<ScrollToTop />
 <Footer /> 
 </UserPreferencesProvider>
 </body>
